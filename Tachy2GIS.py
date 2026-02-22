@@ -61,12 +61,12 @@ from .Tachy2GIS_dialog import Tachy2GisDialog
 from .T2G.geo_com import connect_beep
 from .T2G.visualization import VtkWidget, VtkMouseInteractorStyle, VtkPointCloudLayer
 
-from tachyconnect.ReplyHandler import ReplyHandler
-from tachyconnect.ts_control import MessageQueue, Dispatcher, CommunicationConstants
-from tachyconnect.GSI_Parser import make_vertex
-from tachyconnect.TachyRequest import TMC_GetCoordinate, TMC_DoMeasure, TMC_GetHeight, TMC_SetHeight
-from tachyconnect.TachyJoystick import TachyJoystick
-import tachyconnect.gc_constants as gc
+from .tachyconnect_t2g.ReplyHandler import ReplyHandler
+from .tachyconnect_t2g.ts_control import MessageQueue, Dispatcher, CommunicationConstants
+from .tachyconnect_t2g.GSI_Parser import make_vertex
+from .tachyconnect_t2g.TachyRequest import TMC_GetCoordinate, TMC_DoMeasure, TMC_GetHeight, TMC_SetHeight
+from .tachyconnect_t2g.TachyJoystick import TachyJoystick
+from .tachyconnect_t2g import gc_constants as gc
 
 def make_axes_actor(scale, xyzLabels):
     axes = vtk.vtkAxesActor()
