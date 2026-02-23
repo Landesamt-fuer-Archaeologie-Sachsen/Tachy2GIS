@@ -4,6 +4,7 @@ from xml.etree.ElementTree import PI
 
 from PyQt5.QtSerialPort import QSerialPort, QSerialPortInfo
 from PyQt5.QtCore import QEventLoop, QObject, QTimer, QThread, pyqtSignal
+from PyQt5.QtWidgets import QInputDialog
 
 from . import gc_constants, GSI_Parser
 
@@ -235,6 +236,29 @@ class Dispatcher(QThread):
                 ping.found_tachy.connect(self.set_serial_port)
                 ping.fire()
         moin()
+
+    def manual_hook_up(self):
+        """Let the user manually select a COM port from available ports."""
+        self.log.emit("Manual connection attempt")
+        if self.serial.isOpen():
+            port_name = self.serial.portName()
+            self.serial.close()
+            self.serial_disconnected.emit(self.NO_SERIAL_AVAILABLE, port_name)
+            self.loop.quit()
+            return
+        all_port_names = [port.portName() for port in QSerialPortInfo.availablePorts()]
+        if not all_port_names:
+            self.log.emit("No COM ports available.")
+            return
+        selected_port, ok = QInputDialog.getItem(
+            None,
+            "Verbinden...",
+            "COM-Port auswählen:",
+            all_port_names,
+            0,
+            False)
+        if ok and selected_port:
+            self.set_serial_port(selected_port)
 
     def start(self):
         self.pollingTimer.start(self.pollingInterval)

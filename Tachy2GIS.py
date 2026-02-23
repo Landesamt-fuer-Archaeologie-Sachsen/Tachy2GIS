@@ -41,7 +41,7 @@ import os, sys, glob
 import gc as garbagecollector
 from PyQt5.QtSerialPort import QSerialPortInfo, QSerialPort
 from PyQt5.QtWidgets import QAction, QHeaderView, QDialog, QFileDialog, QSizePolicy, QVBoxLayout, QLineEdit,\
-    QPushButton, QProgressDialog, QProgressBar, qApp, QLabel
+    QPushButton, QProgressDialog, QProgressBar, qApp, QLabel, QMenu
 from PyQt5.QtCore import QSettings, QItemSelectionModel, QTranslator, QCoreApplication, QThread, qVersion, Qt,\
     QEvent, QObject, pyqtSignal, QTimer
 from PyQt5.QtGui import QIcon
@@ -684,6 +684,10 @@ class Tachy2Gis:
         self.dispatcher.serial_connected.connect(self.tachy_connected)
         self.dispatcher.serial_disconnected.connect(self.tachy_disconnected)
         self.dlg.tachy_connect_button.clicked.connect(self.dispatcher.hook_up)
+        tachy_menu = QMenu(self.dlg.tachy_connect_button)
+        tachy_menu.addAction(self.tr("Tachy verbinden"), self.dispatcher.hook_up)
+        tachy_menu.addAction(self.tr("Port manuell wählen..."), self.dispatcher.manual_hook_up)
+        self.dlg.tachy_connect_button.setMenu(tachy_menu)
         self.dlg.tachyJoystick.clicked.connect(self.show_joystick)
 
         # custom QLineEdit with focus event
